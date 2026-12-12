@@ -1,5 +1,6 @@
 package cn.hycer.allay.cbm.command.tree;
 
+import cn.hycer.allay.util.VersionCompat;
 import cn.hycer.allay.cbm.command.handler.BotHandlers;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -18,14 +19,14 @@ public final class BotCommandTree {
         root.then(literal("add")
                 .then(argument("player", EntityArgument.player())
                         .executes(BotHandlers::addBot)
-                        .then(argument("description", StringArgumentType.greedyString())
+                        .then(argument("description", VersionCompat.greedyStringArg())
                                 .executes(BotHandlers::addBot))))
             .then(literal("remove")
-                .then(argument("name", StringArgumentType.word())
+                .then(argument("name", VersionCompat.wordArg())
                         .suggests(BOT_NAME_SUGGESTIONS)
                         .executes(BotHandlers::removeBot)))
             .then(literal("load")
-                .then(argument("name", StringArgumentType.word())
+                .then(argument("name", VersionCompat.wordArg())
                         .suggests(BOT_NAME_SUGGESTIONS)
                         .executes(BotHandlers::loadBot)))
             .then(literal("help").executes(BotHandlers::showHelp))

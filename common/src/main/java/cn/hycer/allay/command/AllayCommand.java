@@ -1,5 +1,6 @@
 package cn.hycer.allay.command;
 
+import cn.hycer.allay.util.VersionCompat;
 import cn.hycer.allay.asb.command.HideCommand;
 import cn.hycer.allay.asb.command.ScoreboardCommand;
 import cn.hycer.allay.asb.command.SetCommand;
@@ -53,11 +54,11 @@ public class AllayCommand {
             tk.then(literal("ui")
                     .executes(AllayChatInterface::showTkMenu)
                     .then(literal("confirm-restore")
-                            .then(argument("name", StringArgumentType.word())
+                            .then(argument("name", VersionCompat.wordArg())
                                     .executes(ctx -> AllayChatInterface.confirmRestore(
                                             ctx, StringArgumentType.getString(ctx, "name")))))
                     .then(literal("confirm-delete")
-                            .then(argument("name", StringArgumentType.word())
+                            .then(argument("name", VersionCompat.wordArg())
                                     .executes(ctx -> AllayChatInterface.confirmDelete(
                                             ctx, StringArgumentType.getString(ctx, "name")))))
                     .then(literal("confirm-clear-all")
@@ -71,50 +72,50 @@ public class AllayCommand {
 
             // Temporary toggle: /allay fragileObsidian true|false
             var fragileObsidian = literal("fragileObsidian")
-                    .then(argument("value", BoolArgumentType.bool())
+                    .then(argument("value", VersionCompat.boolArg())
                             .executes(ctx -> featureToggle(ctx, "fragileObsidian",
                                     "易碎黑曜石", BoolArgumentType.getBool(ctx, "value"))));
 
             var superTNT = literal("superTNT")
-                    .then(argument("value", BoolArgumentType.bool())
+                    .then(argument("value", VersionCompat.boolArg())
                             .executes(ctx -> featureToggle(ctx, "superTNT",
                                     "超级TNT", BoolArgumentType.getBool(ctx, "value"))));
 
             var fragileGlass = literal("fragileGlass")
-                    .then(argument("value", BoolArgumentType.bool())
+                    .then(argument("value", VersionCompat.boolArg())
                             .executes(ctx -> featureToggle(ctx, "fragileGlass",
                                     "易碎玻璃", BoolArgumentType.getBool(ctx, "value"))));
 
             var experienceBottle = literal("experienceBottle")
-                    .then(argument("value", BoolArgumentType.bool())
+                    .then(argument("value", VersionCompat.boolArg())
                             .executes(ctx -> featureToggle(ctx, "experienceBottle",
                                     "经验玻璃瓶", BoolArgumentType.getBool(ctx, "value"))));
 
             var phantomSuppressor = literal("phantomSuppressor")
-                    .then(argument("value", BoolArgumentType.bool())
+                    .then(argument("value", VersionCompat.boolArg())
                             .executes(ctx -> featureToggle(ctx, "phantomSuppressor",
                                     "幻翼抑制器", BoolArgumentType.getBool(ctx, "value"))));
 
             var patrolSuppressor = literal("patrolSuppressor")
-                    .then(argument("value", BoolArgumentType.bool())
+                    .then(argument("value", VersionCompat.boolArg())
                             .executes(ctx -> featureToggle(ctx, "patrolSuppressor",
                                     "灾厄巡逻队抑制器", BoolArgumentType.getBool(ctx, "value"))));
 
             var jungleSaplingDropRate = literal("jungleSaplingDropRate")
-                    .then(argument("value", BoolArgumentType.bool())
+                    .then(argument("value", VersionCompat.boolArg())
                             .executes(ctx -> featureToggle(ctx, "jungleSaplingDropRate",
                                     "丛林树苗爆率调整", BoolArgumentType.getBool(ctx, "value"))));
 
             // Recipe toggles: /allay elytraRecipe true|false, /allay spongeRecipe true|false
             var elytraRecipe = literal("elytraRecipe")
-                    .then(argument("value", BoolArgumentType.bool())
+                    .then(argument("value", VersionCompat.boolArg())
                             .executes(ctx -> recipeToggle(ctx, "elytraRecipe",
                                     "鞘翅合成", CraftRecipes.ELYTRA_KEY,
                                     CraftRecipes::buildElytraRecipeHolder,
                                     BoolArgumentType.getBool(ctx, "value"))));
 
             var spongeRecipe = literal("spongeRecipe")
-                    .then(argument("value", BoolArgumentType.bool())
+                    .then(argument("value", VersionCompat.boolArg())
                             .executes(ctx -> recipeToggle(ctx, "spongeRecipe",
                                     "海绵合成", CraftRecipes.SPONGE_KEY,
                                     CraftRecipes::buildSpongeRecipeHolder,
@@ -122,7 +123,7 @@ public class AllayCommand {
 
             // Per-player toggle: /allay damageIndicator true|false
             var damageIndicator = literal("damageIndicator")
-                    .then(argument("value", BoolArgumentType.bool())
+                    .then(argument("value", VersionCompat.boolArg())
                             .executes(ctx -> {
                                 var player = ctx.getSource().getPlayerOrException();
                                 boolean v = BoolArgumentType.getBool(ctx, "value");
@@ -134,15 +135,15 @@ public class AllayCommand {
 
             // Permanent: /allay setDefault <rule> true|false
             var setDefault = literal("setDefault")
-                    .then(argument("rule", StringArgumentType.word())
-                            .then(argument("value", BoolArgumentType.bool())
+                    .then(argument("rule", VersionCompat.wordArg())
+                            .then(argument("value", VersionCompat.boolArg())
                                     .executes(ctx -> setFeatureDefault(ctx,
                                             StringArgumentType.getString(ctx, "rule"),
                                             BoolArgumentType.getBool(ctx, "value")))));
 
             // Remove permanent: /allay removeDefault <rule>
             var removeDefault = literal("removeDefault")
-                    .then(argument("rule", StringArgumentType.word())
+                    .then(argument("rule", VersionCompat.wordArg())
                             .executes(ctx -> removeFeatureDefault(ctx,
                                     StringArgumentType.getString(ctx, "rule"))));
 
@@ -175,7 +176,7 @@ public class AllayCommand {
                         return 1;
                     })
                     .then(literal("to")
-                        .then(argument("target", StringArgumentType.word())
+                        .then(argument("target", VersionCompat.wordArg())
                             .executes(ctx -> {
                                 ServerPlayer player = ctx.getSource().getPlayerOrException();
                                 String targetName = StringArgumentType.getString(ctx, "target");

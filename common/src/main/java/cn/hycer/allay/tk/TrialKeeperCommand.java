@@ -1,5 +1,6 @@
 package cn.hycer.allay.tk;
 
+import cn.hycer.allay.util.VersionCompat;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
@@ -41,7 +42,7 @@ public class TrialKeeperCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> buildRemove() {
         return literal("remove")
-                .then(argument("name", StringArgumentType.word())
+                .then(argument("name", VersionCompat.wordArg())
                         .then(argument("from", BlockPosArgument.blockPos())
                                 .then(argument("to", BlockPosArgument.blockPos())
                                         .executes(TrialKeeperCommand::removeBlocks))));
@@ -49,21 +50,21 @@ public class TrialKeeperCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> buildRestore() {
         return literal("restore")
-                .then(argument("name", StringArgumentType.word())
+                .then(argument("name", VersionCompat.wordArg())
                         .executes(TrialKeeperCommand::restoreBlocks));
     }
 
     public static LiteralArgumentBuilder<CommandSourceStack> buildList() {
         return literal("list")
                 .executes(TrialKeeperCommand::listRegions)
-                .then(argument("name", StringArgumentType.word())
+                .then(argument("name", VersionCompat.wordArg())
                         .executes(TrialKeeperCommand::listRegionDetail));
     }
 
     public static LiteralArgumentBuilder<CommandSourceStack> buildClear() {
         return literal("clear")
                 .executes(TrialKeeperCommand::clearAllRegions)
-                .then(argument("name", StringArgumentType.word())
+                .then(argument("name", VersionCompat.wordArg())
                         .executes(TrialKeeperCommand::clearRegion));
     }
 

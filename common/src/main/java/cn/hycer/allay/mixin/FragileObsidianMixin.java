@@ -1,6 +1,7 @@
 package cn.hycer.allay.mixin;
 
 import cn.hycer.allay.feature.FeatureManager;
+import cn.hycer.allay.util.VersionCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
@@ -9,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerPlayerGameMode;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -37,7 +37,7 @@ public class FragileObsidianMixin {
         boolean fragileObsidian = fm.isFragileObsidian()
                 && (block == Blocks.OBSIDIAN || block == Blocks.CRYING_OBSIDIAN);
         boolean fragileGlass = fm.isFragileGlass()
-                && state.getSoundType() == SoundType.GLASS;
+                && VersionCompat.isGlassSound(state);
 
         if (!fragileObsidian && !fragileGlass) return;
         if (!player.hasCorrectToolForDrops(state)) return;

@@ -1,5 +1,6 @@
 package cn.hycer.allay.cbm.command.tree;
 
+import cn.hycer.allay.util.VersionCompat;
 import cn.hycer.allay.cbm.command.handler.AutoLoadHandlers;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -16,11 +17,11 @@ public final class AutoLoadCommandTree {
     public static void addNodes(LiteralArgumentBuilder<CommandSourceStack> root) {
         root.then(literal("autoload")
                 .then(literal("add")
-                        .then(argument("name", StringArgumentType.word())
+                        .then(argument("name", VersionCompat.wordArg())
                                 .suggests(BOT_NAME_SUGGESTIONS)
                                 .executes(AutoLoadHandlers::addAutoLoadBot)))
                 .then(literal("remove")
-                        .then(argument("name", StringArgumentType.word())
+                        .then(argument("name", VersionCompat.wordArg())
                                 .suggests(AUTOLOAD_BOT_SUGGESTIONS)
                                 .executes(AutoLoadHandlers::removeAutoLoadBot)))
                 .then(literal("list").executes(AutoLoadHandlers::listAutoLoad)));

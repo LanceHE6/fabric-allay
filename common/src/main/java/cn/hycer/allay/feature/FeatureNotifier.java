@@ -1,5 +1,6 @@
 package cn.hycer.allay.feature;
 
+import cn.hycer.allay.util.VersionCompat;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.BlockPos;
@@ -11,7 +12,6 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -138,7 +138,7 @@ public class FeatureNotifier {
             BlockPos pos = hit.getBlockPos();
             BlockState state = player.level().getBlockState(pos);
 
-            if (fragileGlass && state.getSoundType() == SoundType.GLASS) {
+            if (fragileGlass && VersionCompat.isGlassSound(state)) {
                 // sendSystemMessage(..., true) 会发送到 Action Bar (overlay)
                 player.sendSystemMessage(Component.literal("§c⚠【易碎玻璃】已开启"), true);
             } else if (fragileObsidian && (state.is(Blocks.OBSIDIAN) || state.is(Blocks.CRYING_OBSIDIAN))) {

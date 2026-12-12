@@ -1,5 +1,6 @@
 package cn.hycer.allay.cbm.command.tree;
 
+import cn.hycer.allay.util.VersionCompat;
 import cn.hycer.allay.cbm.command.handler.BatchHandlers;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -15,16 +16,16 @@ public final class BatchCommandTree {
     private BatchCommandTree() {}
 
     public static void addNodes(LiteralArgumentBuilder<CommandSourceStack> root) {
-        var spawnAt = argument("x", DoubleArgumentType.doubleArg())
-                .then(argument("y", DoubleArgumentType.doubleArg())
-                        .then(argument("z", DoubleArgumentType.doubleArg())
+        var spawnAt = argument("x", VersionCompat.doubleArg())
+                .then(argument("y", VersionCompat.doubleArg())
+                        .then(argument("z", VersionCompat.doubleArg())
                                 .executes(BatchHandlers::batchSpawn)
                                 .then(literal("in")
-                                        .then(argument("dim", StringArgumentType.word())
+                                        .then(argument("dim", VersionCompat.wordArg())
                                                 .executes(BatchHandlers::batchSpawn)))));
 
         var spawnIn = literal("in")
-                .then(argument("dim", StringArgumentType.word())
+                .then(argument("dim", VersionCompat.wordArg())
                         .executes(BatchHandlers::batchSpawn)
                         .then(spawnAt));
 
@@ -38,7 +39,7 @@ public final class BatchCommandTree {
                 .then(literal("continuous")
                         .executes(BatchHandlers::batchUseContinuous))
                 .then(literal("interval")
-                        .then(argument("ticks", IntegerArgumentType.integer(1))
+                        .then(argument("ticks", VersionCompat.intArg(1))
                                 .executes(BatchHandlers::batchUseInterval)));
 
         var attackNode = literal("attack")
@@ -46,13 +47,13 @@ public final class BatchCommandTree {
                 .then(literal("continuous")
                         .executes(BatchHandlers::batchAttackContinuous))
                 .then(literal("interval")
-                        .then(argument("ticks", IntegerArgumentType.integer(1))
+                        .then(argument("ticks", VersionCompat.intArg(1))
                                 .executes(BatchHandlers::batchAttackInterval)));
 
         root.then(literal("batch")
-                .then(argument("prefix", StringArgumentType.word())
-                        .then(argument("start", IntegerArgumentType.integer(1))
-                                .then(argument("end", IntegerArgumentType.integer(1))
+                .then(argument("prefix", VersionCompat.wordArg())
+                        .then(argument("start", VersionCompat.intArg(1))
+                                .then(argument("end", VersionCompat.intArg(1))
                                         .then(spawnNode)
                                         .then(literal("save").executes(BatchHandlers::batchSave))
                                         .then(literal("kill").executes(BatchHandlers::batchKill))

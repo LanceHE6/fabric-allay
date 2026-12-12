@@ -1,5 +1,6 @@
 package cn.hycer.allay.asb.command;
 
+import cn.hycer.allay.util.VersionCompat;
 import cn.hycer.allay.config.AllayConfig;
 import cn.hycer.allay.asb.config.ScoreboardItem;
 import cn.hycer.allay.asb.event.ServerStartedEvent;
@@ -10,6 +11,8 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
@@ -18,9 +21,9 @@ public class SetCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return literal("set")
-            .requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+            .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
             .then(literal("switchInterval")
-                .then(argument("value", IntegerArgumentType.integer(1))
+                .then(argument("value", VersionCompat.intArg(1))
                     .executes(context -> {
                         int value = IntegerArgumentType.getInteger(context, "value");
                         AllayConfig.getInstance().setSwitchInterval(value);
@@ -30,7 +33,7 @@ public class SetCommand {
                         return 1;
                     })))
             .then(literal("saveInterval")
-                .then(argument("value", IntegerArgumentType.integer(1))
+                .then(argument("value", VersionCompat.intArg(1))
                     .executes(context -> {
                         int value = IntegerArgumentType.getInteger(context, "value");
                         AllayConfig.getInstance().setSaveInterval(value);
@@ -40,7 +43,7 @@ public class SetCommand {
                         return 1;
                     })))
             .then(literal("maxDisplayNum")
-                .then(argument("value", IntegerArgumentType.integer(1))
+                .then(argument("value", VersionCompat.intArg(1))
                     .executes(context -> {
                         int value = IntegerArgumentType.getInteger(context, "value");
                         AllayConfig.getInstance().setMaxDisplayNum(value);
@@ -50,7 +53,7 @@ public class SetCommand {
                         return 1;
                     })))
             .then(literal("border")
-                .then(argument("value", StringArgumentType.word())
+                .then(argument("value", VersionCompat.wordArg())
                     .executes(context -> {
                         String value = StringArgumentType.getString(context, "value");
                         AllayConfig.getInstance().setBorder(value);
@@ -61,7 +64,7 @@ public class SetCommand {
                         return 1;
                     })))
             .then(literal("skipScore")
-                .then(argument("value", BoolArgumentType.bool())
+                .then(argument("value", VersionCompat.boolArg())
                     .executes(context -> {
                         boolean value = BoolArgumentType.getBool(context, "value");
                         AllayConfig.getInstance().setSkipScore(value);
@@ -71,7 +74,7 @@ public class SetCommand {
                         return 1;
                     })))
             .then(literal("skipPrefix")
-                .then(argument("value", StringArgumentType.word())
+                .then(argument("value", VersionCompat.wordArg())
                     .executes(context -> {
                         String value = StringArgumentType.getString(context, "value");
                         AllayConfig.getInstance().setSkipPrefix(value);
@@ -82,7 +85,7 @@ public class SetCommand {
                     })))
             // Global hide (OP-only, moved under set)
             .then(literal("notDisplay")
-                .then(argument("displayName", StringArgumentType.greedyString())
+                .then(argument("displayName", VersionCompat.greedyStringArg())
                     .suggests(ScoreboardCommand.DISPLAY_NAME_SUGGESTIONS)
                     .executes(context -> {
                         String displayName = StringArgumentType.getString(context, "displayName");

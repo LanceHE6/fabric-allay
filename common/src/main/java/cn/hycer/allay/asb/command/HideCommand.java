@@ -1,5 +1,6 @@
 package cn.hycer.allay.asb.command;
 
+import cn.hycer.allay.util.VersionCompat;
 import cn.hycer.allay.asb.AdvancedScoreboardModule;
 import cn.hycer.allay.config.AllayConfig;
 import cn.hycer.allay.asb.config.ScoreboardItem;
@@ -19,16 +20,16 @@ import static net.minecraft.commands.Commands.literal;
 public class HideCommand {
 
     static final SuggestionProvider<CommandSourceStack> DISPLAY_NAME_SUGGESTIONS =
-        (context, builder) -> {
+        VersionCompat.wrapSuggestion((context, builder) -> {
             for (ScoreboardItem item : AllayConfig.getInstance().getScoreboards()) {
                 builder.suggest(item.getDisplayName());
             }
             return builder.buildFuture();
-        };
+        });
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return literal("hide")
-            .then(argument("displayName", StringArgumentType.greedyString())
+            .then(argument("displayName", VersionCompat.greedyStringArg())
                 .suggests(DISPLAY_NAME_SUGGESTIONS)
                 .executes(context -> {
                     var player = context.getSource().getPlayerOrException();
