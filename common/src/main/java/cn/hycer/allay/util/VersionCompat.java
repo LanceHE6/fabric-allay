@@ -242,6 +242,9 @@ public final class VersionCompat {
                         if ("serializable".equals(name)) {
                             return askServerInstance;
                         }
+                        if ("toBrigadier".equals(name)) {
+                            return java.lang.reflect.InvocationHandler.invokeDefault(p, method, args);
+                        }
                         if ("toString".equals(name)) {
                             return "AllayCustomSuggestionProxy";
                         }
